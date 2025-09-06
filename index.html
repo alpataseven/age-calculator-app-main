@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>Age Calculator App</title>
+  <!-- Poppins fontu Google Fonts üzerinden ekleniyor -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="card">
+    <form class="card-form">
+      <div class="card-form-group" id="day-group">
+        <label for="day">DAY</label>
+        <input type="number" id="day" name="day" placeholder="DD" min="1" max="31" required>
+        <span class="card-error-message" style="display:none;">This field is required</span>
+      </div>
+      <div class="card-form-group" id="month-group">
+        <label for="month">MONTH</label>
+        <input type="number" id="month" name="month" placeholder="MM" min="1" max="12" required>
+        <span class="card-error-message" style="display:none;">This field is required</span>
+      </div>
+      <div class="card-form-group" id="year-group">
+        <label for="year">YEAR</label>
+        <input type="number" id="year" name="year" placeholder="YYYY" min="1900" max="2099" required>
+        <span class="card-error-message" style="display:none;">This field is required</span>
+      </div>
+    </form>
+    <div class="card-divider"></div>
+    <button class="card-icon" aria-label="Calculate age">
+      <!-- Ok simgesi SVG ile ekleniyor -->
+      <img src="/assets/images/icon-arrow.svg" alt="Arrow Icon">
+    </button>
+    <div class="card-result">
+      <div class="card-result-row">
+        <span class="card-result-number">--</span>
+        <span class="card-result-label">years</span>
+      </div>
+      <div class="card-result-row">
+        <span class="card-result-number">--</span>
+        <span class="card-result-label">months</span>
+      </div>
+      <div class="card-result-row">
+        <span class="card-result-number">--</span>
+        <span class="card-result-label">days</span>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+  // Gerekli input ve sonuç alanlarını DOM'dan seçiyoruz
+  const dayInput = document.getElementById('day'); // Gün inputu
+  const monthInput = document.getElementById('month'); // Ay inputu
+  const yearInput = document.getElementById('year'); // Yıl inputu
+  const calculateButton = document.querySelector('.card-icon'); // Hesapla butonu (ikon)
+  // Sonuç alanlarındaki sayıları seçiyoruz
+  const yearsResult = document.querySelector('.card-result-row:nth-child(1) .card-result-number'); // Yıl sonucu
+  const monthsResult = document.querySelector('.card-result-row:nth-child(2) .card-result-number'); // Ay sonucu
+  const daysResult = document.querySelector('.card-result-row:nth-child(3) .card-result-number'); // Gün sonucu
+
+  // Girilen gün, ay ve yıl için ayın maksimum gününü döndürür
+  function getDaysInMonth(month, year) {
+    // Aylar 1-12 arası, Date objesinde 0-11 olduğu için -1 yapılır
+    return new Date(year, month, 0).getDate();
+  }
+
+  // Girilen tarihin geçerli olup olmadığını kontrol eder
+  function isValidDate(day, month, year) {
+    // Ay 1-12 arası olmalı
+    if (month < 1 || month > 12) return false;
+    // Yıl mantıklı aralıkta olmalı
+    if (year < 1900 || year > new Date().getFullYear()) return false;
+    // Gün, o ay ve yıl için maksimum gün sayısını aşmamalı
+    const maxDay = getDaysInMonth(month, year);
+    if (day < 1 || day > maxDay) return false;
+    // Date objesi ile ekstra kontrol (örneğin 31 Şubat gibi)
+    const date = new Date(year, month - 1, day);
+    return (
+      date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day
+    );
+  }
+
+  // Hata mesajlarını göstermek/gizlemek için yardımcı fonksiyon
+  function showError(inputGroup, message) {
+    inputGroup.classList.add('error');
+    const errorSpan = inputGroup.querySelector('.card-error-message');
+    errorSpan.textContent = message;
+    errorSpan.style.display = 'block';
+  }
+
+  function hideError(inputGroup) {
+    inputGroup.classList.remove('error');
+    const errorSpan = inputGroup.querySelector('.card-error-message');
+    errorSpan.style.display = 'none';
+  }
+
+  // Yaş hesaplama fonksiyonu güncellendi
+  function calculateAge() {
+    // Inputlardan değerler alınıp sayıya çevriliyor
+    const day = parseInt(dayInput.value);
+    const month = parseInt(monthInput.value);
+    const year = parseInt(yearInput.value);
+
+    // Input grupları
+    const dayGroup = document.getElementById('day-group');
+    const monthGroup = document.getElementById('month-group');
+    const yearGroup = document.getElementById('year-group');
+
+    let hasError = false;
+
+    // Her alan için required kontrolü
+    if (!dayInput.value) {
+      showError(dayGroup, 'This field is required');
+      hasError = true;
+    } else {
+      hideError(dayGroup);
+    }
+    if (!monthInput.value) {
+      showError(monthGroup, 'This field is required');
+      hasError = true;
+    } else {
+      hideError(monthGroup);
+    }
+    if (!yearInput.value) {
+      showError(yearGroup, 'This field is required');
+      hasError = true;
+    } else {
+      hideError(yearGroup);
+    }
+
+    // Eğer eksik alan varsa sonuçları sıfırla ve çık
+    if (hasError) {
+      yearsResult.textContent = '--';
+      monthsResult.textContent = '--';
+      daysResult.textContent = '--';
+      return;
+    }
+
+    // Tarih geçerli değilse hata göster
+    if (!isValidDate(day, month, year)) {
+      showError(dayGroup, 'Must be a valid day');
+      showError(monthGroup, 'Must be a valid month');
+      showError(yearGroup, 'Must be a valid year');
+      yearsResult.textContent = '--';
+      monthsResult.textContent = '--';
+      daysResult.textContent = '--';
+      return;
+    } else {
+      hideError(dayGroup);
+      hideError(monthGroup);
+      hideError(yearGroup);
+    }
+
+    // Bugünün tarihi alınıyor
+    const today = new Date();
+    let ageYears = today.getFullYear() - year;
+    let ageMonths = today.getMonth() - (month - 1);
+    let ageDays = today.getDate() - day;
+
+    if (ageDays < 0) {
+      ageMonths--;
+      ageDays += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    }
+    if (ageMonths < 0) {
+      ageYears--;
+      ageMonths += 12;
+    }
+
+    yearsResult.textContent = ageYears;
+    monthsResult.textContent = ageMonths;
+    daysResult.textContent = ageDays;
+  }
+
+  calculateButton.addEventListener('click', (e) => {
+    e.preventDefault(); // Formun submit olmasını engeller
+    calculateAge();     // Yaşı hesaplar ve ekrana yazar
+  });
+</script>
+
+</html>

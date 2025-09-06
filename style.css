@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --Purple-500: hsl(259, 100%, 65%);
+    --Red-400: hsl(0, 100%, 67%);
+    --White: hsl(0, 100%, 100%);
+    --Grey-100: hsl(0, 0%, 94%);
+    --Grey-200: hsl(0, 0%, 86%);
+    --Grey-500: hsl(0, 1%, 44%);
+    --Black: hsl(0, 0%, 0%);
+}
+
+/* Body ortalanıyor ve arka plan rengi veriliyor */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--Grey-100);
+}
+
+/* Kart ana kapsayıcı */
+.card {
+    background-color: var(--White);
+    max-width: 950px;
+    border-radius: 20px 20px 100px 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 40px 32px 48px 32px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Giriş alanları yatayda yan yana */
+.card-form {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+/* Her bir giriş kutusu dikeyde hizalanıyor */
+.card-form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-form label {
+    margin-bottom: 8px;
+    color: var(--Grey-500);
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-form input {
+    border-radius: 8px;
+    border: 1px solid var(--Grey-200);
+    padding: 12px 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--Black);
+    background: var(--White);
+    outline: none;
+    margin-bottom: 0;
+}
+
+/* Hatalı input kenarlığı ve label rengi */
+.card-form-group.error label {
+    color: var(--Red-400);
+}
+
+.card-form-group.error input {
+    border-color: var(--Red-400);
+}
+
+/* Hata mesajı stili */
+.card-error-message {
+    color: var(--Red-400);
+    font-size: 10px;
+    margin-top: 4px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* Ayırıcı çizgi */
+.card-divider {
+    width: 90%;
+    height: 1px;
+    background: var(--Grey-200);
+    margin: 50px 0 40px 0;
+    position: relative;
+}
+
+/* Daire şeklinde ikon */
+.card-icon {
+    position: absolute;
+    right: 55px;
+    top: calc(100px + 32px);
+    background: var(--Purple-500);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.card-icon:hover {
+    background: var(--Red-400);
+}
+
+/* Sonuç alanı */
+.card-result {
+    margin-top: 40px;
+}
+
+.card-result-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.card-result-number {
+    color: var(--Purple-500);
+    font-size: 65px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+}
+
+.card-result-label {
+    color: var(--Black);
+    font-size: 60px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1;
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+}
+
+/* Responsive tasarım */
+@media (min-width: 600px) {
+    .card {
+        width: 540px;
+        padding: 56px 48px 64px 48px;
+    }
+
+    .card-icon {
+        width: 80px;
+        height: 80px;
+        right: 48px;
+        top: calc(100px + 48px);
+    }
+}
+
+/* Mobil görünüm için responsive ayarlar */
+@media (max-width: 600px) {
+    .card {
+        width: 90vw; /* Ekranın %90'ı kadar genişlik */
+        min-width: 280px;
+        max-width: 375px;
+        padding: 32px 16px 40px 16px;
+        border-radius: 20px 20px 80px 20px;
+    }
+
+    .card-form {
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .card-form label {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .card-form input {
+        font-size: 18px;
+        padding: 10px 12px;
+    }
+
+    .card-divider {
+        margin: 35px 0 32px 0;
+    }
+
+    .card-icon {
+        width: 56px;
+        height: 56px;
+        right: 50%;
+        transform: translateX(50%);
+        top: calc(100px + 16px);
+    }
+
+    .card-result {
+        margin-top: 32px;
+    }
+
+    .card-result-number {
+        font-size: 38px;
+    }
+
+    .card-result-label {
+        font-size: 32px;
+    }
+
+    .card-result-row {
+        margin-bottom: 12px;
+    }
+}
